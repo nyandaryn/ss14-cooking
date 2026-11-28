@@ -43,3 +43,9 @@ public/.well-known/ard.json
 /public/gases/
 
 /public/cyborgs/
+
+# Static recipe/reagent pages, English pages and their stylesheet
+/public/en/
+/public/recipes/
+/public/reagents/
+/public/pages.css

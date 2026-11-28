@@ -26,6 +26,50 @@ export const LangShortNames: Readonly<Record<Lang, string>> = {
 export const isLang = (value: unknown): value is Lang =>
   typeof value === 'string' && (Languages as readonly string[]).includes(value);
 
+/**
+ * The language whose pages live at the site root. Every other language has its
+ * own path prefix (`/en`), so search engines see one language per address.
+ */
+export const RootLang: Lang = 'ru';
+
+// Copied into a variable: the build only substitutes a bare `BASE_PATH`,
+// not `BASE_PATH.length`.
+const basePath: string = BASE_PATH;
+
+const langPrefix = (lang: Lang): string =>
+  lang === RootLang ? '' : `/${lang}`;
+
+/** Router basename for pages in `lang`. */
+export const langBasename = (lang: Lang): string =>
+  basePath + langPrefix(lang);
+
+/** The language of a page address: its path prefix, or the root language. */
+export const pathLang = (pathname: string): Lang => {
+  const rest = pathname.startsWith(basePath)
+    ? pathname.slice(basePath.length)
+    : pathname;
+  for (const lang of Languages) {
+    const prefix = langPrefix(lang);
+    if (prefix && (rest === prefix || rest.startsWith(`${prefix}/`))) {
+      return lang;
+    }
+  }
+  return RootLang;
+};
+
+/** The same page as `location`, in `lang`. Keeps the query and the hash. */
+export const langHref = (
+  lang: Lang,
+  location: { pathname: string; search: string; hash: string }
+): string => {
+  const current = langBasename(pathLang(location.pathname));
+  const rest = location.pathname.startsWith(current)
+    ? location.pathname.slice(current.length)
+    : location.pathname;
+  const path = rest.startsWith('/') ? rest : `/${rest}`;
+  return langBasename(lang) + path + location.search + location.hash;
+};
+
 /** Picks a language from the browser's preferences. */
 export const detectLang = (): Lang => {
   const preferred = typeof navigator !== 'undefined'

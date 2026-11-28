@@ -1,6 +1,6 @@
 import { Seo } from './seo';
 import { MouseEvent, ReactElement, ReactNode, memo, useMemo } from 'react';
-import { Link, Outlet, useMatches } from 'react-router';
+import { Link, Outlet, useLocation, useMatches } from 'react-router';
 import { ForkData } from '../types';
 import { Dropdown, DropdownOption } from './dropdown';
 import { useFork } from './fork-context';
@@ -10,10 +10,13 @@ import {
   LangShortNames,
   Languages,
   Messages,
+  detectLang,
+  langHref,
   pickLocalized,
   useLang,
 } from './i18n';
-import { NoticeList } from './notices';
+import { AllMessages } from './i18n/messages';
+import { Notice, NoticeList } from './notices';
 import { Tooltip } from './tooltip';
 import { RouteHandle } from './routes';
 import { SettingsButton } from './settings';
@@ -63,6 +66,7 @@ export const Cookbook = (): ReactElement => {
   return <>
     <Seo/>
     <NoticeList currentFork={fork}/>
+    <LanguageSuggestion/>
     <header className='tabs'>
       <nav className='tabs_list' aria-label={t.common.sectionNavigation}>
         {HeaderTabs.map(tab =>
@@ -153,14 +157,47 @@ const ForkSwitcher = memo(({
   );
 });
 
+// Visitors are never redirected by browser language: crawlers report English,
+// and the Russian pages at the root must stay reachable for them. Instead,
+// a visitor whose browser prefers the other language gets a hint, once.
+const LanguageSuggestion = (): ReactElement | null => {
+  const { lang, langChosen, setLang } = useLang();
+  useLocation();
+  const preferred = useMemo(detectLang, []);
+  if (langChosen || preferred === lang) {
+    return null;
+  }
+  const messages = AllMessages[preferred].common.language;
+  return (
+    <Notice id={`language-${preferred}`}>
+      <p lang={preferred}>
+        {messages.available}{' '}
+        <a
+          href={langHref(preferred, window.location)}
+          hrefLang={preferred}
+          onClick={e => {
+            e.preventDefault();
+            setLang(preferred);
+          }}
+        >
+          {messages.open}
+        </a>
+      </p>
+    </Notice>
+  );
+};
+
 const LanguageSwitcher = memo((): ReactElement => {
   const { lang, setLang, t } = useLang();
+  // Re-render on navigation, so the links point at the current page.
+  useLocation();
   return (
     <div className='tabs_lang' role='group' aria-label={t.common.language.label}>
       {Languages.map(l =>
         <LanguageButton
           key={l}
           lang={l}
+          href={langHref(l, window.location)}
           current={l === lang}
           label={t.common.language.switchTo(LangNames[l])}
           onSelect={setLang}
@@ -172,28 +209,36 @@ const LanguageSwitcher = memo((): ReactElement => {
 
 interface LanguageButtonProps {
   lang: Lang;
+  href: string;
   current: boolean;
   label: string;
   onSelect: (lang: Lang) => void;
 }
 
+// A real link, so crawlers find the other language version of every page.
 const LanguageButton = memo(({
   lang,
+  href,
   current,
   label,
   onSelect,
 }: LanguageButtonProps): ReactElement => {
   return (
     <Tooltip text={label} placement='below'>
-      <button
-        className={current ? 'tabs_lang-btn tabs_lang-btn--current' : 'tabs_lang-btn'}
+      <a
+        className={current ? 'btn tabs_lang-btn tabs_lang-btn--current' : 'btn tabs_lang-btn'}
+        href={href}
+        hrefLang={lang}
         lang={lang}
-        aria-pressed={current}
+        aria-current={current ? 'page' : undefined}
         aria-label={label}
-        onClick={() => onSelect(lang)}
+        onClick={e => {
+          e.preventDefault();
+          onSelect(lang);
+        }}
       >
         {LangShortNames[lang]}
-      </button>
+      </a>
     </Tooltip>
   );
 });

@@ -171,7 +171,7 @@ export const RecipeList = memo(({ section = 'cooking' }: { section?: 'cooking' |
 
   return (
     <Container className={section === 'cooking' ? 'department' : undefined}>
-      {section === 'cooking' && <DepartmentHeading code='01 / KITCHEN' title={['Кулинария', 'Cooking']} description={['Рецепты, ингредиенты и способы приготовления выбранной сборки.', 'Recipes, ingredients and cooking methods in the selected build.']}/>}
+      {section === 'cooking' && <DepartmentHeading code='01 / KITCHEN' title={['Кулинария', 'Cooking']} description={['Все рецепты еды Space Station 14 (СС14): ингредиенты, микроволновка, нарезка, гриль и сборка блюд выбранной сборки.', 'Every Space Station 14 food recipe: ingredients, microwave, cutting, grilling and assembled dishes in the selected build.']}/>}
       {selectedId && <CatalogSelection id={selectedId}>
         <Link to={section === 'medicine' ? url.withSearchParams(url.medicine, 'view=assembler') : url.recipes}>← {t.common.tabs.allRecipes}</Link>
         {selectedRecipe ? <Recipe id={selectedRecipe.id}/> : <p>{t.recipes.resultSome(0, recipeList.length)}</p>}

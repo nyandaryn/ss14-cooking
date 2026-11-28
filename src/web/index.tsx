@@ -5,10 +5,18 @@ import { RouterProvider, createBrowserRouter } from 'react-router';
 import { App } from './app';
 import { ForkData } from '../types';
 import { FetchError } from './fetch-error';
-import { LangProvider, useT } from './i18n';
+import {
+  LangProvider,
+  initialLang,
+  isLang,
+  langBasename,
+  langHref,
+  useT,
+} from './i18n';
 import './index.css';
 import { AppRoutes } from './routes';
 import { SettingsProvider } from './settings';
+import { SettingsKey } from './storage';
 
 const IndexPath = `${BASE_PATH}/data/index.json`;
 
@@ -16,7 +24,7 @@ const renderRouter = (index: ForkData[]): ReactNode => {
   const router = createBrowserRouter([{
     element: <App forks={index}/>,
     children: AppRoutes,
-  }], { basename: BASE_PATH });
+  }], { basename: langBasename(initialLang) });
   return <RouterProvider router={router}/>;
 };
 
@@ -66,8 +74,23 @@ const ForkListError = (): ReactElement => {
 // Why do you make it so hard for me to love you, Immer?
 enableMapSet();
 
+// A language the visitor picked earlier wins over the address they followed.
+// Crawlers keep no storage, so they always get the address's language.
+const storedLang = (() => {
+  try {
+    const language = JSON.parse(localStorage.getItem(SettingsKey) ?? '{}')?.language;
+    return isLang(language) ? language : null;
+  } catch {
+    return null;
+  }
+})();
+const redirecting = storedLang !== null && storedLang !== initialLang;
+if (redirecting) {
+  window.location.replace(langHref(storedLang, window.location));
+}
+
 const appRoot = document.getElementById('app-root')!;
-createRoot(appRoot).render(
+if (!redirecting) createRoot(appRoot).render(
   <SettingsProvider>
     <LangProvider>
       <ForkListLoader/>

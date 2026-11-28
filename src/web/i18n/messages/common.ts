@@ -30,6 +30,8 @@ export const en = {
   language: {
     label: 'Language:',
     switchTo: (name: string) => `Switch language to ${name}`,
+    available: 'This reference is also available in English.',
+    open: 'Open in English',
   },
 
   settings: {
@@ -89,6 +91,8 @@ export const ru: CommonMessages = {
   language: {
     label: 'Язык:',
     switchTo: (name: string) => `Переключить язык: ${name}`,
+    available: 'Этот справочник есть и на русском.',
+    open: 'Открыть на русском',
   },
 
   settings: {

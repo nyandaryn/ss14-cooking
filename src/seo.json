@@ -1,67 +1,154 @@
 {
   "origin": "https://ss14-cooking.pages.dev",
-  "siteName": "Справочник SS14 — Lust Station и WizDen",
   "image": "/img/ss14-reference-card.png",
+  "siteName": {
+    "ru": "Справочник SS14 — Lust Station и WizDen",
+    "en": "SS14 Reference — Lust Station and WizDen"
+  },
   "pages": {
     "/": {
-      "title": "Справочник SS14 — рецепты, химия, ботаника и производство",
-      "description": "Справочник Space Station 14 для Lust Station и WizDen: еда, напитки, лекарства и их эффекты, химия, растения, мутации, автолаты и вендоматы. На русском и английском.",
-      "heading": "Кулинария — раздел справочника SS14"
-    },
-    "/medicine": {
-      "title": "Медицина и химия SS14 — рецепты и эффекты реагентов",
-      "description": "Химия Lust Station и WizDen: синтез лекарств, лечение по типам урона, криопрепараты, передозировки, наркотики и другие реагенты. Пропорции и условия реакций.",
-      "heading": "Медицина и химия SS14 — лекарства, эффекты и реагенты"
-    },
-    "/botany": {
-      "title": "Ботаника SS14 — растения, мутации, семена и урожай",
-      "description": "Ботаника Lust Station и WizDen: растения, мутации, семена, продукты и реагенты, способ сбора и повторный урожай. Источники семян и рецепты удобрений.",
-      "heading": "Ботаника SS14 — растения и мутации"
-    },
-    "/combinations": {
-      "title": "Комбинации еды SS14 — бургеры и другие блюда",
-      "description": "Конструктор блюд Space Station 14 для Lust Station и WizDen: основы, совместимые ингредиенты и комбинации еды со ссылками на рецепты.",
-      "heading": "Комбинации еды SS14"
+      "ru": {
+        "title": "Рецепты SS14 (СС14) — еда, напитки и химия Space Station 14",
+        "description": "Все рецепты SS14 (СС14) для Lust Station и WizDen: еда и ингредиенты, коктейли, лекарства и химия с пропорциями, растения и мутации, автолаты и вендоматы.",
+        "heading": "Рецепты SS14 — кулинария"
+      },
+      "en": {
+        "title": "SS14 Recipes — Food, Drinks and Chemistry of Space Station 14",
+        "description": "Every SS14 recipe for Lust Station and WizDen: food and ingredients, cocktails, medicine and chemistry with ratios, plants and mutations, lathes and vending machines.",
+        "heading": "SS14 Recipes — Cooking"
+      }
     },
     "/drinks": {
-      "title": "Напитки SS14 — коктейли и рецепты бармена",
-      "description": "Напитки Lust Station и WizDen: коктейли, соки, ингредиенты, пропорции реагентов, температура и способы смешивания. Перекрёстные ссылки на источники.",
-      "heading": "Напитки SS14 — коктейли и рецепты"
+      "ru": {
+        "title": "Напитки SS14 — рецепты коктейлей для бармена (СС14)",
+        "description": "Все рецепты напитков SS14 для Lust Station и WizDen: коктейли, соки и алкоголь. Ингредиенты, пропорции, температура и способ смешивания.",
+        "heading": "Напитки SS14 — рецепты коктейлей"
+      },
+      "en": {
+        "title": "SS14 Drinks — Bartender Cocktail Recipes",
+        "description": "Every SS14 drink recipe for Lust Station and WizDen: cocktails, juices and spirits. Ingredients, ratios, temperatures and mixing requirements.",
+        "heading": "SS14 Drinks — Cocktail Recipes"
+      }
+    },
+    "/medicine": {
+      "ru": {
+        "title": "Химия SS14 — рецепты лекарств и реагентов (СС14)",
+        "description": "Рецепты химии SS14 для Lust Station и WizDen: бикаридин, келотан, диловен и другие лекарства. Эффекты, лечение по типам урона, передозировки и все реакции.",
+        "heading": "Медицина и химия SS14 — рецепты лекарств"
+      },
+      "en": {
+        "title": "SS14 Chemistry — Medicine and Reagent Recipes",
+        "description": "SS14 chemistry recipes for Lust Station and WizDen: Bicaridine, Kelotane, Dylovene and every other medicine. Effects, healing by damage type, overdoses and all reactions.",
+        "heading": "SS14 Medicine and Chemistry — Recipes"
+      }
+    },
+    "/botany": {
+      "ru": {
+        "title": "Ботаника SS14 — растения, мутации и семена (СС14)",
+        "description": "Ботаника SS14 для Lust Station и WizDen: растения, мутации, семена, урожай и реагенты в плодах. Способ сбора, повторный урожай и рецепты удобрений.",
+        "heading": "Ботаника SS14 — растения и мутации"
+      },
+      "en": {
+        "title": "SS14 Botany — Plants, Mutations and Seeds",
+        "description": "SS14 botany for Lust Station and WizDen: plants, mutations, seeds, produce and the reagents inside. Harvest methods, repeat harvests and fertilizer recipes.",
+        "heading": "SS14 Botany — Plants and Mutations"
+      }
+    },
+    "/combinations": {
+      "ru": {
+        "title": "Комбинации еды SS14 — бургеры, бутерброды и кебабы",
+        "description": "Конструктор блюд SS14 для Lust Station и WizDen: основы, совместимые ингредиенты и комбинации еды со ссылками на рецепты.",
+        "heading": "Комбинации еды SS14"
+      },
+      "en": {
+        "title": "SS14 Food Combinations — Burgers, Sandwiches and Kebabs",
+        "description": "SS14 food builder for Lust Station and WizDen: food bases, compatible ingredients and combinations with links to recipes.",
+        "heading": "SS14 Food Combinations"
+      }
     },
     "/production": {
-      "title": "Производство SS14 — автолаты, фабрикаторы и вендоматы",
-      "description": "Станки Lust Station и WizDen: рецепты, ресурсы, исследования и предметы после взлома. Вендоматы, обычный ассортимент и контрабанда.",
-      "heading": "Производство и снабжение SS14"
+      "ru": {
+        "title": "Производство SS14 — рецепты автолата, фабрикаторов и вендоматы",
+        "description": "Станки SS14 для Lust Station и WizDen: рецепты автолата и фабрикаторов, ресурсы, исследования и предметы после взлома. Вендоматы и контрабанда.",
+        "heading": "Производство и снабжение SS14"
+      },
+      "en": {
+        "title": "SS14 Production — Lathe and Fabricator Recipes, Vending Machines",
+        "description": "SS14 machines for Lust Station and WizDen: lathe and fabricator recipes, materials, research and hacked items. Vending machine stock and contraband.",
+        "heading": "SS14 Production and Supplies"
+      }
     },
     "/cyborgs": {
-      "title": "Модули киборгов SS14 — дерево по типам шасси",
-      "heading": "Модули киборгов SS14 — дерево по типам шасси",
-      "description": "Все модули боргов Lust Station и WizDen по шасси: встроенные, печать в фабрикаторе экзокостюмов, исследования, взлом и модули Синдиката."
+      "ru": {
+        "title": "Модули киборгов SS14 — дерево по типам шасси",
+        "description": "Все модули боргов SS14 для Lust Station и WizDen по шасси: встроенные, печать в фабрикаторе экзокостюмов, исследования, взлом и модули Синдиката.",
+        "heading": "Модули киборгов SS14"
+      },
+      "en": {
+        "title": "SS14 Cyborg Modules — Tree by Chassis",
+        "description": "Every SS14 borg module for Lust Station and WizDen by chassis: built-in modules, exosuit fabricator recipes, research, emagged and Syndicate modules.",
+        "heading": "SS14 Cyborg Modules"
+      }
     },
     "/creatures": {
-      "title": "Существа SS14 — животные и монстры",
-      "heading": "Существа SS14 — животные и монстры",
-      "description": "Крысы, король крыс, карпоакулы и все существа Lust Station и WizDen: описания, урон, броня и характеристики."
+      "ru": {
+        "title": "Существа SS14 — животные и монстры",
+        "description": "Крысы, король крыс, карпы и все существа SS14 для Lust Station и WizDen: описания, урон, броня и характеристики.",
+        "heading": "Существа SS14 — животные и монстры"
+      },
+      "en": {
+        "title": "SS14 Creatures — Animals and Monsters",
+        "description": "Mice, the rat king, space carp and every SS14 creature for Lust Station and WizDen: descriptions, damage, armor and stats.",
+        "heading": "SS14 Creatures — Animals and Monsters"
+      }
     },
     "/items": {
-      "title": "Предметы SS14 — броня, оружие, инструменты и одежда",
-      "heading": "Предметы SS14 — броня, оружие, инструменты и одежда",
-      "description": "Все предметы Lust Station и WizDen по типам: описания, характеристики и источники получения."
+      "ru": {
+        "title": "Предметы SS14 — броня, оружие, инструменты и одежда",
+        "description": "Все предметы SS14 для Lust Station и WizDen по типам: описания, характеристики и где их взять.",
+        "heading": "Предметы SS14"
+      },
+      "en": {
+        "title": "SS14 Items — Armor, Weapons, Tools and Clothing",
+        "description": "Every SS14 item for Lust Station and WizDen by type: descriptions, stats and where to get them.",
+        "heading": "SS14 Items"
+      }
     },
     "/crafting": {
-      "title": "Крафт SS14 — рецепты меню строительства",
-      "heading": "Крафт SS14 — рецепты меню строительства",
-      "description": "Материалы, инструменты, время и последовательность шагов крафта Lust Station и WizDen."
+      "ru": {
+        "title": "Крафт SS14 — все рецепты крафта (СС14)",
+        "description": "Рецепты крафта SS14 для Lust Station и WizDen из меню строительства: материалы, инструменты, время и последовательность шагов.",
+        "heading": "Крафт SS14 — рецепты меню строительства"
+      },
+      "en": {
+        "title": "SS14 Crafting — Every Crafting Recipe",
+        "description": "SS14 crafting recipes for Lust Station and WizDen from the construction menu: materials, tools, time and every step.",
+        "heading": "SS14 Crafting — Construction Menu Recipes"
+      }
     },
     "/laws": {
-      "title": "Законы ИИ и боргов SS14 — наборы и ионные сбои",
-      "heading": "Законы ИИ и боргов SS14 — наборы и ионные сбои",
-      "description": "Наборы законов, исходные носители и шаблоны законов после ионных сбоев в Lust Station и WizDen."
+      "ru": {
+        "title": "Законы ИИ и боргов SS14 — наборы и ионные сбои",
+        "description": "Наборы законов ИИ и киборгов SS14 для Lust Station и WizDen, их платы и шаблоны законов после ионных сбоев.",
+        "heading": "Законы ИИ и боргов SS14"
+      },
+      "en": {
+        "title": "SS14 AI and Borg Laws — Lawsets and Ion Storms",
+        "description": "SS14 AI and cyborg lawsets for Lust Station and WizDen, their law boards and ion storm law templates.",
+        "heading": "SS14 AI and Borg Laws"
+      }
     },
     "/gases": {
-      "title": "Газы SS14 — рецепты и атмосферные реакции",
-      "heading": "Газы SS14 — рецепты и атмосферные реакции",
-      "description": "Все газы и атмосферные реакции Lust Station и WizDen: получение, пропорции, температура, катализаторы и условия."
+      "ru": {
+        "title": "Газы SS14 — рецепты и атмосферные реакции",
+        "description": "Все газы и атмосферные реакции SS14 для Lust Station и WizDen: получение, пропорции, температура, катализаторы и условия.",
+        "heading": "Газы SS14 — атмосферные реакции"
+      },
+      "en": {
+        "title": "SS14 Gases — Recipes and Atmospheric Reactions",
+        "description": "Every SS14 gas and atmospheric reaction for Lust Station and WizDen: how to make them, ratios, temperatures, catalysts and conditions.",
+        "heading": "SS14 Gases — Atmospheric Reactions"
+      }
     }
   }
 }
